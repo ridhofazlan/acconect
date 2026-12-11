@@ -31,7 +31,7 @@ h1, h2, h3, h4, h5, .navbar-brand {
   text-wrap: balance;
 }
 p { text-wrap: pretty; }
-.container { width: min(100% - 36px, 1160px); }
+.container { width: 100%; max-width: 1160px; }
 main.container { padding-top: clamp(1.5rem, 4vw, 3rem) !important; padding-bottom: clamp(2rem, 5vw, 4rem) !important; }
 
 .topbar {
@@ -126,7 +126,7 @@ textarea.form-control { min-height: 110px; }
   .navbar-nav form .btn { width: 100%; min-height: 44px; }
 }
 @media (max-width: 767.98px) {
-  .container { width: min(100% - 28px, 1160px); }
+  .container { width: 100%; padding-inline: 14px; }
   main.container { padding-top: 1.15rem !important; }
   .hero { padding: 1.4rem !important; border-radius: 20px !important; }
   .hero h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
@@ -149,7 +149,7 @@ textarea.form-control { min-height: 110px; }
   .footer .container { align-items: flex-start !important; }
 }
 @media (max-width: 380px) {
-  .container { width: min(100% - 22px, 1160px); }
+  .container { width: 100%; padding-inline: 11px; }
   .hero { padding: 1.1rem !important; }
   .service-tile { font-size: .9rem; }
   .service-tile small { font-size: .73rem; }
@@ -180,3 +180,38 @@ textarea.form-control { min-height: 110px; }
 .payment-choice-card h3 { color: var(--navy); }
 .platform-qris-image { display: block; width: min(100%, 220px); max-height: 220px; object-fit: contain; margin: .5rem 0 .8rem; padding: .45rem; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
 @media (max-width: 767.98px) { .payment-choice-grid { grid-template-columns: 1fr; } }
+
+/* Layout safeguards for phones and tablets */
+img, svg, video, canvas, iframe { max-width: 100%; }
+.container, .container-fluid, main, section, .row > * { min-width: 0; }
+.table-responsive { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.admin-tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .15rem .1rem .45rem; scrollbar-width: thin; }
+.admin-tabs .nav-item, .admin-tabs .nav-link { flex: 0 0 auto; white-space: nowrap; }
+.booking-service-copy, .panel, .tech-card, .stat-card { overflow-wrap: anywhere; }
+
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .container { width: 100%; padding-inline: 24px; }
+  .hero { padding: clamp(1.5rem, 3vw, 2.25rem) !important; }
+  .hero-art { min-height: 255px; }
+  .admin-tabs { gap: .25rem; }
+}
+@media (max-width: 767.98px) {
+  .container { width: 100%; padding-inline: 14px; }
+  .hero .row { --bs-gutter-x: 1rem; }
+  .hero-art { width: 100%; min-height: 225px; }
+  .aircon { max-width: 82%; gap: .8rem; }
+  .sun { right: 8%; }
+  .art-card { max-width: calc(100% - 8px); }
+  .admin-tabs { margin-inline: -2px; }
+  .payment-choice-grid { grid-template-columns: minmax(0, 1fr); }
+  .booking-total { align-items: flex-start; flex-direction: column; gap: .2rem; }
+  .footer .container { gap: .5rem; }
+}
+@media (max-width: 380px) {
+  .container { width: 100%; padding-inline: 11px; }
+  .hero { padding: 1rem !important; }
+  .hero h1 { font-size: clamp(1.85rem, 9vw, 2.25rem); }
+  .service-tile { min-height: 116px; padding: .75rem; }
+  .service-tile strong { overflow-wrap: anywhere; }
+  .stat-card strong { font-size: 1.2rem; }
+}
