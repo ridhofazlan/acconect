@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+/config/database.php
+/uploads/payment_settings/*
+!/uploads/payment_settings/.htaccess
+/uploads/profiles/*
+/uploads/payment_proofs/*
+/uploads/technician_documents/*
+!/uploads/profiles/.htaccess
+!/uploads/payment_proofs/.htaccess
+!/uploads/technician_documents/.htaccess
