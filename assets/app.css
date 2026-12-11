@@ -154,6 +154,11 @@ textarea.form-control { min-height: 110px; }
   .service-tile { font-size: .9rem; }
   .service-tile small { font-size: .73rem; }
 }
+.booking-location-picker { min-width: 0; padding: .9rem; border: 1px solid var(--line); border-radius: 16px; background: #f7faff; }
+.booking-location-picker .map { height: 270px; }
+.booking-customer-location { width: min(100%, 360px); }
+.booking-customer-location .booking-location-map { width: 100%; }
+@media (max-width: 767.98px) { .booking-location-picker { padding: .7rem; } .booking-location-picker .map { height: 230px; } .booking-customer-location { width: 100%; text-align: left !important; } }
 
 /* Multi-service booking selection */
 .booking-services { min-width: 0; margin: 0; padding: 0; border: 0; }
